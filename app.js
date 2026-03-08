@@ -38,7 +38,7 @@ const userRouter = require("./routes/user.js");
 // ===============================
 
 const MONGO_URL =
-  "mongodb+srv://akshatsolanki106_db_user:phyDtfcbI2nPgN4L@cluster0.stqguvr.mongodb.net/WonderLust?retryWrites=true&w=majority";
+"mongodb+srv://akshatsolanki106_db_user:phyDtfcbI2nPgN4L@cluster0.stqguvr.mongodb.net/WonderLust?retryWrites=true&w=majority";
 
 // ===============================
 // DATABASE CONNECTION
@@ -66,7 +66,6 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
-
 app.use("/uploads", express.static("uploads"));
 
 // ===============================
@@ -129,8 +128,9 @@ app.use((req, res, next) => {
 // ROUTES
 // ===============================
 
+// redirect homepage to listings
 app.get("/", (req, res) => {
-  res.send("Welcome to Wanderlust");
+  res.redirect("/listings");
 });
 
 app.use("/", userRouter);
@@ -162,6 +162,8 @@ app.use((err, req, res, next) => {
 // SERVER
 // ===============================
 
-app.listen(8080, () => {
-  console.log("🚀 Server running on http://localhost:8080");
+const port = process.env.PORT || 8080;
+
+app.listen(port, () => {
+  console.log(`🚀 Server running on port ${port}`);
 });
