@@ -1,0 +1,64 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row mt-5">
+  <div class="col-4 offset-4">
+
+    <div class="card shadow border-0 rounded-4 p-4">
+
+      <h4 class="text-center mb-4">
+        Sign up for <span style="color:#ff385c;">Wanderlust</span>
+      </h4>
+
+      <form action="/signup" method="POST">
+
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input 
+            type="text"
+            name="username"
+            class="form-control rounded-3"
+            placeholder="Choose a username"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input 
+            type="email"
+            name="email"
+            class="form-control rounded-3"
+            placeholder="Enter your email"
+            required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Password</label>
+          <input 
+            type="password"
+            name="password"
+            class="form-control rounded-3"
+            placeholder="Create a password"
+            required>
+        </div>
+
+        <button 
+        class="btn w-100 rounded-3"
+        style="background-color:#ff385c;color:white;font-weight:600;">
+          Sign Up
+        </button>
+
+      </form>
+
+      <hr>
+
+      <p class="text-center mt-2">
+        Already have an account?
+        <a href="/login" style="color:#ff385c;font-weight:600;">
+          Log in
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+</div>

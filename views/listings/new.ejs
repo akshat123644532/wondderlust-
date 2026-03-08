@@ -1,0 +1,90 @@
+<% layout("layouts/boilerplate") %>
+<body>
+  <br>
+  <div class="row">
+    <div class="col-7 offset-2">
+      <h3>Create a new listing</h3>
+
+<form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+
+<div class="mb-3">
+<label for="title" class="form-label">title</label>
+<input name="listing[title]" placeholder="Add a catchy title" type="text" required class="form-control">
+<div class="valid-feedback">
+Looks good!
+</div>
+</div>
+
+<div class="mb-3">
+<label for="description" class="form-label">description</label>
+<textarea name="listing[description]" placeholder="Enter description" class="form-control" required></textarea>
+</div>
+
+<div class="mb-3">
+<label for="image" class="form-label">image upload</label>
+<input name="listing[image]" type="file" class="form-control">
+</div>
+
+<div class="row">
+
+<div class="mb-3 col-md-4">
+<label for="price" class="form-label">price</label>
+<input name="listing[price]" placeholder="Enter the price" type="number" class="form-control" required>
+<div class="invalid-feedback">
+PLEASE ENTER THE PRICE
+</div>
+</div>
+
+<div class="mb-3 col-md-7">
+<label for="country" class="form-label">country</label>
+<input name="listing[country]" placeholder="Enter country" type="text" class="form-control" required>
+<div class="invalid-feedback">
+PLEASE ENTER THE COUNTRY NAME
+</div>
+</div>
+
+</div>
+
+
+<!-- CATEGORY FIELD ADD KIYA HAI -->
+<div class="mb-3">
+<label for="category" class="form-label">Category</label>
+
+<select name="listing[category]" class="form-control" required>
+
+<option value="">Select Category</option>
+<option value="mountain">Mountain</option>
+<option value="goa">Goa</option>
+<option value="jaatland">Jaatland</option>
+<option value="trending">Trending</option>
+<option value="rooms">Rooms</option>
+<option value="camping">Camping</option>
+
+</select>
+
+<div class="invalid-feedback">
+PLEASE SELECT A CATEGORY
+</div>
+
+</div>
+
+
+<div class="mb-3">
+<label for="location" class="form-label">location</label>
+<input name="listing[location]" placeholder="Enter location" type="text" class="form-control" required>
+<div class="invalid-feedback">
+PLEASE ENTER THE LOCATION
+</div>
+</div>
+
+<br>
+
+<button type="submit" class="btn btn-dark add-btn">Add</button>
+
+</form>
+
+<br>
+</div>
+</div>
+
+</body>

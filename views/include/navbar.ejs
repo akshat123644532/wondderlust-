@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="navbar-brand fw-bold text-danger" href="/">
+      <i class="fa-solid fa-compass"></i> Wanderlust
+    </a>
+
+    <!-- MOBILE BUTTON -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- CENTER SEARCH -->
+    <div class="d-none d-md-flex mx-auto">
+      <form class="d-flex search-bar">
+        <input class="form-control me-2 rounded-pill" type="search" placeholder="Search destinations">
+        <button class="btn btn-danger rounded-pill">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <div class="navbar-nav align-items-center">
+
+        <a class="nav-link me-3" href="/listings">Explore</a>
+
+        <a class="nav-link me-3" href="/listings/new">
+          <i class="fa-solid fa-plus"></i> Add Listing
+        </a>
+<% if(!currUser){ %>
+
+<a class="nav-link me-3" href="/login">Login</a>
+
+<a class="btn btn-danger rounded-pill px-3" href="/signup">
+  Sign Up
+</a>
+
+<% } else { %>
+
+<a class="btn btn-outline-danger rounded-pill px-3" href="/logout">
+  <i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+<% } %>
+</a>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</nav>
